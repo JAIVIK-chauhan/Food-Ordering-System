@@ -39,6 +39,113 @@ h1, h2, h3 {
     margin: 0 auto;
 }
 
+.section-block {
+    margin-top: 18px;
+}
+
+.landing-hero {
+    margin-top: 12px;
+}
+
+.landing-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.landing-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.hero-image-wrap {
+    position: relative;
+}
+
+.hero-image {
+    width: 100%;
+    min-height: 290px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #e0d2bf;
+    box-shadow: 0 14px 25px rgba(52, 38, 19, 0.17);
+}
+
+.chef-pick {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background: rgba(24, 28, 23, 0.78);
+    color: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    max-width: 85%;
+}
+
+.chef-pick h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.chef-pick p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.how-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.stats-strip {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.stat-item {
+    background: #fff;
+    border: 1px solid #e8dbc8;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--brand);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 700;
+}
+
+.testimonials p {
+    margin-bottom: 10px;
+}
+
+.landing-footer {
+    text-align: center;
+    margin: 22px 0 8px;
+    color: #5c5348;
+    font-weight: 600;
+}
+
 .panel {
     background: linear-gradient(180deg, var(--paper), var(--paper-strong));
     border: 1px solid var(--line);
@@ -314,4 +421,5 @@ code {
     body { padding: 16px; }
     .panel { padding: 16px; border-radius: 12px; }
     .admin-layout { grid-template-columns: 1fr; }
+    .hero-grid { grid-template-columns: 1fr; }
 }

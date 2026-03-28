@@ -11,6 +11,9 @@
     List<OrderItem> cart = (List<OrderItem>) session.getAttribute("cart");
     String message = request.getParameter("message");
     String error = request.getParameter("error");
+    String emailNote = request.getParameter("emailNote");
+    String smsNote = request.getParameter("smsNote");
+    String refNote = request.getParameter("refNote");
     double total = 0.0;
     if (cart != null) {
         for (OrderItem item : cart) {
@@ -35,6 +38,15 @@
         <h2 style="margin-top: 0;">Checkout</h2>
         <% if (message != null && !message.isBlank()) { %>
             <p class="alert alert-success"><%= message %></p>
+            <% if (emailNote != null && !emailNote.isBlank()) { %>
+                <p class="alert alert-success"><%= emailNote %></p>
+            <% } %>
+            <% if (smsNote != null && !smsNote.isBlank()) { %>
+                <p class="alert alert-success"><%= smsNote %></p>
+            <% } %>
+            <% if (refNote != null && !refNote.isBlank()) { %>
+                <p class="alert alert-success"><%= refNote %></p>
+            <% } %>
             <p><a href="<%= ctx %>/menu"><i class="fa-solid fa-arrow-left"></i> Back to Menu</a></p>
         <% } else { %>
             <% if (error != null && !error.isBlank()) { %>

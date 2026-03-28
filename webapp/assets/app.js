@@ -53,4 +53,25 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+    var statNumbers = Array.prototype.slice.call(document.querySelectorAll(".stat-number[data-count]"));
+    statNumbers.forEach(function (el) {
+        var target = parseInt(el.getAttribute("data-count"), 10);
+        if (isNaN(target)) {
+            return;
+        }
+        var duration = 1100;
+        var start = 0;
+        var startTime = null;
+        function tick(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            var value = Math.floor(start + (target - start) * progress);
+            el.textContent = value;
+            if (progress < 1) {
+                window.requestAnimationFrame(tick);
+            }
+        }
+        window.requestAnimationFrame(tick);
+    });
 });

@@ -1,6 +1,8 @@
 package servlet;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +19,7 @@ import model.Order;
 import model.OrderItem;
 import model.Payment;
 import model.User;
+import util.NotificationMockService;
 
 @WebServlet("/order")
 public class OrderServlet extends HttpServlet {
@@ -48,10 +51,15 @@ public class OrderServlet extends HttpServlet {
         Order order = new Order(user.getId(), address.trim(), cart);
         try {
             int orderId = OrderDAO.placeOrder(order);
+            String ref = NotificationMockService.sendOrderConfirmation(user, orderId, order.getTotal(), address.trim());
             session.removeAttribute("cart");
-            response.sendRedirect("checkout.jsp?message=Order%20placed%20successfully.%20Order%20ID:%20" + orderId);
+            String success = urlEncode("Order placed successfully. Order ID: " + orderId);
+            String email = urlEncode("Email confirmation sent to " + user.getEmail() + " (mock)");
+            String sms = urlEncode("SMS confirmation sent to registered mobile (mock)");
+            String refEncoded = urlEncode("Notification Ref: " + ref);
+            response.sendRedirect("checkout.jsp?message=" + success + "&emailNote=" + email + "&smsNote=" + sms + "&refNote=" + refEncoded);
         } catch (SQLException ex) {
-            response.sendRedirect("checkout.jsp?error=" + ex.getMessage().replace(" ", "%20"));
+            response.sendRedirect("checkout.jsp?error=" + urlEncode(ex.getMessage()));
         }
     }
 
@@ -64,5 +72,9 @@ public class OrderServlet extends HttpServlet {
         List<OrderItem> cart = new ArrayList<>();
         session.setAttribute("cart", cart);
         return cart;
+    }
+
+    private String urlEncode(String value) {
+        return URLEncoder.encode(value, StandardCharsets.UTF_8);
     }
 }
