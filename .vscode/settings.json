@@ -1,0 +1,7 @@
+{
+    "liveServer.settings.multiRootWorkspaceName": "FoodOrderingSystem",
+    "tomcat.preferences.autoDetect": true,
+    "tomcat.server.home": "C:\\Users\\Jaivik\\Downloads\\apache-tomcat-10.1.31 (1)\\apache-tomcat-10.1.31",
+    "tomcat.server.default": "Tomcat 10.1.31",
+    "tomcat.server.port": 8080
+}
