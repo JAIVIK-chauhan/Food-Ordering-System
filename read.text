@@ -1,0 +1,53 @@
+Inheritance
+User base class extended by Customer and Admin
+Files:
+User.java
+Customer.java
+Admin.java
+Used in logic: LoginServlet.java and AdminServlet.java
+
+
+
+Abstract Class
+FoodItem is abstract, concrete type is MenuFoodItem
+Files:
+FoodItem.java
+MenuFoodItem.java
+
+
+Interface
+Payment interface, implemented by CashOnDeliveryPayment
+Files:
+Payment.java
+CashOnDeliveryPayment.java
+Used in checkout/order flow: OrderServlet.java
+
+
+Encapsulation
+Private fields + getters/setters in model classes
+Example: User.java, OrderItem.java
+
+
+
+Polymorphism
+User user can hold Admin or Customer
+Payment payment can hold any payment implementation
+Example usage: LoginServlet.java, OrderServlet.java
+
+
+
+Exception Handling
+JDBC methods throw/catch SQLException
+try-with-resources for DB safety
+Files:
+UserDAO.java
+FoodItemDAO.java
+OrderDAO.java
+DBConnection.java
+Servlet-level error handling in LoginServlet.java, OrderServlet.java
+
+
+
+Classes & Objects
+Core objects: User, FoodItem, Order, OrderItem
+Created and passed between servlet -> DAO -> DB layers.

@@ -27,6 +27,7 @@ public class MenuServlet extends HttpServlet {
         }
 
         try {
+            FoodItemDAO.ensureDefaultMenuItems();
             List<FoodItem> items = FoodItemDAO.getAll();
             request.setAttribute("items", items);
             request.getRequestDispatcher("/menu.jsp").forward(request, response);

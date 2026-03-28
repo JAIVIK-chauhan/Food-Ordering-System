@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd9c8"/>
+      <stop offset="100%" stop-color="#ffc2a6"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="600" fill="url(#bg)"/>
+  <circle cx="450" cy="300" r="205" fill="#f0b26e" stroke="#b96b2a" stroke-width="14"/>
+  <circle cx="450" cy="300" r="170" fill="#ffd16a"/>
+  <g fill="#c95c22">
+    <circle cx="380" cy="250" r="25"/>
+    <circle cx="500" cy="300" r="24"/>
+    <circle cx="430" cy="370" r="22"/>
+    <circle cx="560" cy="240" r="22"/>
+  </g>
+  <g fill="#3f7f2f">
+    <circle cx="340" cy="330" r="9"/>
+    <circle cx="520" cy="360" r="9"/>
+    <circle cx="470" cy="230" r="9"/>
+  </g>
+  <text x="450" y="560" text-anchor="middle" font-family="Segoe UI, Arial" font-size="48" fill="#7d2d15">Tandoori Pizza</text>
+</svg>
