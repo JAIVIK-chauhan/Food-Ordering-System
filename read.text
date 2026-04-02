@@ -51,3 +51,7 @@ Servlet-level error handling in LoginServlet.java, OrderServlet.java
 Classes & Objects
 Core objects: User, FoodItem, Order, OrderItem
 Created and passed between servlet -> DAO -> DB layers.
+
+
+
+.\start-tomcat.ps1 -TomcatHome "C:\Users\Jaivik\Downloads\apache-tomcat-10.1.31 (1)\apache-tomcat-10.1.31" -JavaHome "C:\Program Files\Java\jdk-21"
